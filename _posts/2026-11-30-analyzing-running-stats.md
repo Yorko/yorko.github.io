@@ -62,8 +62,8 @@ From there, it's just unzip, click **+ Upload** in Final Surge, and the entire s
 
 Ready to go!
 
-<div style="text-align:center"><img src="/images/20261130-analyzing-running-stats/final_surge_workout.jpg" width=800px /></div>
+<div style="text-align:center"><img src="/images/20261130-analyzing-running-stats/final_surge_workout.jpg" width=300px /></div>
 
 ## Wrapping up
 
-If you want to try a similar workflow for your own running, feel free to grab the ETL repo [here](https://github.com/Yorko/runstats2sheet). Overall, everything works quite reliably – there were a few minor quirks along the way, as expected with vibe-coded tools, nothing fatal. From pulling Garmin stats automatically to turning an Instagram post into a personalized `.fit` workout on your wrist in a few minutes – that's pretty handy.
+If you want to try a similar workflow for your own running, feel free to grab the ETL repo [here](https://github.com/Yorko/runstats2sheet). Overall, everything works quite reliably – there were a few minor quirks along the way, as expected with vibe-coded tools, nothing fatal. Enjoy! 
