@@ -15,13 +15,13 @@ There are plenty of ways to do this; I put together a lightweight ETL script ([`
 
 Garmin has a surprisingly nice unofficial Python API, [`garminconnect`](https://pypi.org/project/garminconnect/). Ironically, the hardest part was actually writing to Google Sheets – as a Googler, I had to wrestle with that way more than I'd like to admit 🤣. Once you set up the service account and provide your Garmin credentials and spreadsheet ID, your training stats start flowing into the sheet: distance, duration, average and max heart rate, pace, cadence, training effect, per-kilometer splits, and so on. I hooked the script up to good old `crontab` to keep the table updated every hour – good enough.
 
-## Building a running coach Gem
+## Building a running coach skill
 
-Next, I created a custom Gem in Gemini. Into its context, I uploaded *"Daniels' Running Formula"* (known in Russian as *"От 800 метров до марафона"*) by [Jack Daniels](https://en.wikipedia.org/wiki/Jack_Daniels_(coach)) (yes, insert the obligatory whiskey joke here), which my runner friend Kostya – a Candidate for Master of Sports (hey Kostya!) – recommended as a must-have desk reference for runners.
+Next, I created a custom skill in Gemini – a reusable set of instructions and context you can invoke right inside any chat. Into its context, I uploaded *"Daniels' Running Formula"* (known in Russian as *"От 800 метров до марафона"*) by [Jack Daniels](https://en.wikipedia.org/wiki/Jack_Daniels_(coach)) (yes, insert the obligatory whiskey joke here), which my runner friend Kostya – a Candidate for Master of Sports (hey Kostya!) – recommended as a must-have desk reference for runners.
 
-I also linked the Google Sheet with my stats in the Gem's context, and of course, ran the Gem's own system prompt through Gemini to polish it up.
+I also linked the Google Sheet with my stats in the skill's context, and of course, ran the skill's instructions through Gemini to polish them up.
 
-After a run, I just open a chat and ask Gemini to comment on my latest results. My LLM assistant then happily calls me out for low cadence or pushing the pace too hard. The critique is usually quite nontrivial – definitely not your typical *"Absolutely! You nailed this training like a champ!"* (By the way, all my prompts, the book, and our chats were in Russian – Gemini is especially strong with languages.)
+After a run, I just open a chat, invoke the skill, and ask Gemini to comment on my latest results. My LLM assistant then happily calls me out for low cadence or pushing the pace too hard. The critique is usually quite nontrivial – definitely not your typical *"Absolutely! You nailed this training like a champ!"* (By the way, all my prompts, the book, and our chats were in Russian – Gemini is especially strong with languages.)
 
 In the end, Gemini can build a training plan, give concrete feedback on individual sessions, and explain the reasoning grounded in Daniels' book. Better yet, the whole setup automatically improves whenever the underlying model gets upgraded (free alpha from the foundation model) – which raises a fair question about why specialized apps are even needed here (though that's a tangent you could make about plenty of AI startups these days).
 
