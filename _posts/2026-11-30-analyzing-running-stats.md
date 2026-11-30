@@ -17,13 +17,15 @@ Garmin has a surprisingly nice unofficial Python API, [`garminconnect`](https://
 
 ## Building a running coach skill
 
-Next, I created a custom skill in Gemini – a reusable set of instructions and context you can invoke right inside any chat. Into its context, I uploaded *"Daniels' Running Formula"* (known in Russian as *"От 800 метров до марафона"*) by [Jack Daniels](https://en.wikipedia.org/wiki/Jack_Daniels_(coach)) (yes, insert the obligatory whiskey joke here), which my runner friend Kostya – a Candidate for Master of Sports (hey Kostya!) – recommended as a must-have desk reference for runners.
+Next, I created a custom skill in Gemini (in the chat UI it's Menu > Customize > Skills) – a reusable set of instructions and context you can invoke right inside any chat. Into its context, I uploaded *"Daniels' Running Formula"* by [Jack Daniels](https://en.wikipedia.org/wiki/Jack_Daniels_(coach)) (whiskey jokes go into the comments), which my runner friend and Master of Sports recommended as a must-have desk reference for runners.
+
+<div style="text-align:center"><img src="/images/20261130-analyzing-running-stats/adding_skill_in_gemini.png" width=380px /></div>
 
 I also linked the Google Sheet with my stats in the skill's context, and of course, ran the skill's instructions through Gemini to polish them up.
 
 After a run, I just open a chat, invoke the skill, and ask Gemini to comment on my latest results. My LLM assistant then happily calls me out for low cadence or pushing the pace too hard. The critique is usually quite nontrivial – definitely not your typical *"Absolutely! You nailed this training like a champ!"* (By the way, all my prompts, the book, and our chats were in Russian – Gemini is especially strong with languages.)
 
-In the end, Gemini can build a training plan, give concrete feedback on individual sessions, and explain the reasoning grounded in Daniels' book. Better yet, the whole setup automatically improves whenever the underlying model gets upgraded (free alpha from the foundation model) – which raises a fair question about why specialized apps are even needed here (though that's a tangent you could make about plenty of AI startups these days).
+In the end, Gemini can build a training plan, give concrete feedback on individual sessions, and explain the reasoning grounded in Daniels' book. Better yet, the whole setup automatically improves whenever the underlying model gets upgraded (free alpha from the foundation model) like the marvellous latest Gemini 4 Neon. This raises a fair question about why specialized apps are even needed here (though that's a tangent you could make about plenty of AI startups these days).
 
 ## Creating a custom workout: Josh Kerr's 5K pyramid
 
@@ -36,13 +38,17 @@ Here is a concrete example. I came across an Instagram post by Josh Kerr sharing
 
 <div style="text-align:center"><img src="/images/20261130-analyzing-running-stats/kerr_pyramid.png" width=380px /></div>
 
+_Source: Josh Kerr ([@joshhkerr](https://www.instagram.com/joshhkerr/)) on Instagram._
+
 I liked the look of it and decided to add a similar session to my own training – calibrated to *my* fitness, obviously, not an Olympic medalist's.
 
 So I went to Gemini, linked the Google Sheet with my running stats, and asked it to plan an **8/10 effort** 5K pyramid for me. With my actual training history right there, Gemini anchored the workout to my 18:47 5K PB (`3:45/km`) and my recent speed work (300m and 400m repeats plus my 5K opening kilometer pace).
 
 The resulting plan was a 19-step workout: a 3 km warm-up (`5:30–5:44/km`), the 9 pyramid intervals averaging around `3:36/km` across the 5K of hard work (starting at `3:15–3:20/km` for the opening 200m, easing to `3:43–3:45/km` at the 1K peak, and descending slightly faster on the back half so you finish under race-level lactate), easy jog recoveries (`5:44–6:14/km`) matching the 90s / 2:00 structure, and a cool-down.
 
-## Uploading the structured workout to Final Surge via `.fit`
+## Uploading the structured workout to Final Surge 
+
+_Note: this step can also be automated with `garminconnect`_
 
 Now came the annoying part: getting a 19-step structured workout with custom pace ranges into [Final Surge](https://www.finalsurge.com/) (which syncs directly to Garmin). Manually clicking "Add Step" 19 times and typing in distances, durations, and pace targets for every single interval and recovery is pure tedium.
 
@@ -54,6 +60,10 @@ From there, it's just unzip, click **+ Upload** in Final Surge, and the entire s
 
 <div style="text-align:center"><img src="/images/20261130-analyzing-running-stats/final_surge_upload.png" width=800px /></div>
 
+Ready to go!
+
+<div style="text-align:center"><img src="/images/20261130-analyzing-running-stats/final_surge_workout.jpg" width=800px /></div>
+
 ## Wrapping up
 
-If you want to try a similar workflow for your own running, feel free to grab the ETL repo [here](https://github.com/Yorko/runstats2sheet). Overall, everything works quite reliably – there were a few minor quirks along the way, as expected with vibe-coded tools, nothing fatal. From pulling Garmin stats automatically to turning an Instagram post into a personalized `.fit` workout on your wrist in a few minutes – pretty neat times we live in.
+If you want to try a similar workflow for your own running, feel free to grab the ETL repo [here](https://github.com/Yorko/runstats2sheet). Overall, everything works quite reliably – there were a few minor quirks along the way, as expected with vibe-coded tools, nothing fatal. From pulling Garmin stats automatically to turning an Instagram post into a personalized `.fit` workout on your wrist in a few minutes – that's pretty handy.
